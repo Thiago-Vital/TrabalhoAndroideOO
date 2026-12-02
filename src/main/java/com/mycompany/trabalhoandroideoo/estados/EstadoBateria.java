@@ -1,0 +1,32 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.trabalhoandroideoo.estados;
+
+/**
+ *
+ * @author Gabriel
+ */
+public enum EstadoBateria {
+    
+    BAIXA("Bateria Baixa"),
+    CARREGADA("Carregado");
+    
+    private final String descricao;
+    
+    EstadoBateria(String descricao){
+        this.descricao = descricao;
+    }
+    
+    public String getDescricao(){
+        return this.descricao;
+    }
+    public static EstadoBateria classificar(int bateria){
+        if(bateria < 50){
+            return BAIXA;
+        }
+        return CARREGADA;
+    }
+    
+}
