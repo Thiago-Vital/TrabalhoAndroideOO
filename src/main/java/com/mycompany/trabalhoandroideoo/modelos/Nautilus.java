@@ -6,7 +6,7 @@ package com.mycompany.trabalhoandroideoo.modelos;
 
 /**
  *
- * @author Gabriel
+ *@author Gabriel Pereira Mendonça 202576020
  */
 import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.habilidades.Submersivel;
