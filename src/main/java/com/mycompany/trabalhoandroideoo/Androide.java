@@ -10,7 +10,7 @@ import com.mycompany.trabalhoandroideoo.estados.EstadoLubrificacao;
 import java.util.Objects;
 /**
  *
- * @author Gabriel
+ * @author Gabriel Pereira Mendonça 202576020
  */
 public abstract class Androide {
     private String nome;
