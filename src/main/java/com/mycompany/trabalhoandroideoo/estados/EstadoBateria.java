@@ -6,7 +6,7 @@ package com.mycompany.trabalhoandroideoo.estados;
 
 /**
  *
- * @author Gabriel
+ * @author Gabriel Pereira Mendonça 202576020
  */
 public enum EstadoBateria {
     

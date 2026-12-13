@@ -6,7 +6,7 @@ package com.mycompany.trabalhoandroideoo.habilidades;
 
 /**
  *
- * @author Gabriel
+ * @author Gabriel Pereira Mendonça 202576020
  */
 public interface AutoReparavel {
     void executarAutoReparo();
