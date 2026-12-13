@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.trabalhoandroideoo;
+import com.mycompany.trabalhoandroideoo.almoxarifado.Almoxarifado;
+import com.mycompany.trabalhoandroideoo.almoxarifado.Insumo;
 import com.mycompany.trabalhoandroideoo.estados.EstadoBateria;
 import com.mycompany.trabalhoandroideoo.estados.EstadoEstabilidade;
 import com.mycompany.trabalhoandroideoo.estados.EstadoIntegridade;
@@ -218,6 +220,21 @@ public abstract class Androide {
         else{
             this.experiencia = 0;
         }
+    }
+    
+ 
+    public void lubrificar(Insumo insumo, Almoxarifado almoxarifado){
+        if(estaAtivo() == false){
+            throw new IllegalStateException("Androide desativado não pode ser lubrificado.");
+        }
+        if(insumo == null || almoxarifado == null){
+            throw new IllegalArgumentException("Insumo ou almoxarifado inválido.");
+        }
+        if(insumo.ehCompativel(this) == false){
+            throw new IllegalArgumentException("Insumo " + insumo + " não é compatível com o modelo " + this.getClass().getSimpleName() + ".");
+        }
+        almoxarifado.retirar(insumo);
+        this.setLubrificacao(insumo.getLubrificacao());
     }
     
     @Override
