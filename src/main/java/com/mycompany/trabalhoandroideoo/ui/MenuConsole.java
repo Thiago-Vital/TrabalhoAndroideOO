@@ -90,11 +90,7 @@ public class MenuConsole{
                     case 10:
                         frota.listar();
                         System.out.print("Indice do androide: ");
-                        Androide paraRecarregar = frota.buscar(lerInteiro());
-                        if(paraRecarregar != null){
-                            paraRecarregar.recarregar();
-                            // PESSOA 2: avançar 1 unidade de tempo após recarregar com sucesso
-                        }
+                            // PESSOA 2: selecionar androide e carregar
                         break;
                     case 11:
                         // PESSOA 2: selecionar androide e chamar método de Disputar Competição + avançar tempo (3 unidades)
