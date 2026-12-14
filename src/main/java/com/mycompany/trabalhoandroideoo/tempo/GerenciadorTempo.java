@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.trabalhoandroideoo.tempo;
-
 import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.Frota;
 import com.mycompany.trabalhoandroideoo.modelos.Falcao;
@@ -16,6 +15,8 @@ import com.mycompany.trabalhoandroideoo.modelos.Tita;
  *
  * @author anton
  */
+
+
 public class GerenciadorTempo {
 
     private int turnoAtual;
@@ -56,21 +57,21 @@ public class GerenciadorTempo {
                 androide.setLubrificacao(-4);
                 androide.setEstabilidade(-2);
             } else if (androide instanceof Holo) {
-                androide.setBateria(-4);
+                androide.setBateria(-8);
                 androide.setLubrificacao(-2);
-                androide.setEstabilidade(-5);
-            } else if (androide instanceof Sentinela) {
-                androide.setBateria(-3);
-                androide.setLubrificacao(-3);
                 androide.setEstabilidade(-3);
+            } else if (androide instanceof Sentinela) {
+                androide.setBateria(-2);
+                androide.setLubrificacao(-2);
+                androide.setEstabilidade(-2);
             } else if (androide instanceof Nautilus) {
                 androide.setBateria(-4);
-                androide.setLubrificacao(-5);
-                androide.setEstabilidade(-3);
-            } else if (androide instanceof Tita) {
-                androide.setBateria(-5);
-                androide.setLubrificacao(-5);
+                androide.setLubrificacao(-3);
                 androide.setEstabilidade(-2);
+            } else if (androide instanceof Tita) {
+                androide.setBateria(-3);
+                androide.setLubrificacao(-6);
+                androide.setEstabilidade(-1);
             }
         }
     }

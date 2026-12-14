@@ -4,6 +4,10 @@
  */
 package com.mycompany.trabalhoandroideoo.atividades;
 
+/**
+ *
+ * @author anton
+ */
 import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
 import com.mycompany.trabalhoandroideoo.modelos.Falcao;
@@ -11,20 +15,16 @@ import com.mycompany.trabalhoandroideoo.modelos.Holo;
 import com.mycompany.trabalhoandroideoo.modelos.Nautilus;
 import com.mycompany.trabalhoandroideoo.modelos.Sentinela;
 import com.mycompany.trabalhoandroideoo.modelos.Tita;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- *
- * @author anton
- */
 public class Recarga extends Atividade {
 
-    private final Set<Androide> recarregadosPorUltimo;
+    private List<Androide> recarregadosPorUltimo;
 
     public Recarga() {
         super("Recarregar");
-        this.recarregadosPorUltimo = new HashSet<>();
+        this.recarregadosPorUltimo = new ArrayList<>();
     }
 
     public void registrarOutraAtividade(Androide androide) {
@@ -57,6 +57,8 @@ public class Recarga extends Atividade {
         } else if (androide instanceof Tita) {
             androide.setBateria(20);
         }
-        recarregadosPorUltimo.add(androide);
+        if (!recarregadosPorUltimo.contains(androide)) {
+            recarregadosPorUltimo.add(androide);
+        }
     }
 }

@@ -4,6 +4,10 @@
  */
 package com.mycompany.trabalhoandroideoo.atividades;
 
+/**
+ *
+ * @author anton
+ */
 import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
 import com.mycompany.trabalhoandroideoo.habilidades.AutoReparavel;
@@ -11,24 +15,18 @@ import com.mycompany.trabalhoandroideoo.habilidades.Autodidata;
 import com.mycompany.trabalhoandroideoo.habilidades.Holografico;
 import com.mycompany.trabalhoandroideoo.habilidades.Submersivel;
 import com.mycompany.trabalhoandroideoo.habilidades.Voador;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- *
- * @author anton
- */
 public class UsoHabilidadeEspecial extends Atividade {
 
-    private final int opcaoHabilidade;
-    private final Map<Androide, Set<Integer>> faixasAutodidataUsadas;
+    private int opcaoHabilidade;
+    private List<String> faixasAutodidataUsadas;
 
     public UsoHabilidadeEspecial(int opcaoHabilidade) {
         super("Usar Habilidade Especial");
         this.opcaoHabilidade = opcaoHabilidade;
-        this.faixasAutodidataUsadas = new HashMap<>();
+        this.faixasAutodidataUsadas = new ArrayList<>();
     }
 
     @Override
@@ -45,8 +43,8 @@ public class UsoHabilidadeEspecial extends Atividade {
 
         if (androide instanceof Autodidata && opcaoHabilidade == 2) {
             int faixa = androide.getNivel() / 10;
-            Set<Integer> usadas = faixasAutodidataUsadas.get(androide);
-            if (usadas != null && usadas.contains(faixa)) {
+            String registro = androide.getNome() + "_" + faixa;
+            if (faixasAutodidataUsadas.contains(registro)) {
                 throw new AtividadeRecusadaException("Habilidade Autodidata ja utilizada nesta faixa de 10 niveis.");
             }
         }
@@ -56,7 +54,8 @@ public class UsoHabilidadeEspecial extends Atividade {
     protected void aplicarEfeitos(Androide androide) {
         if (androide instanceof Autodidata && opcaoHabilidade == 2) {
             int faixa = androide.getNivel() / 10;
-            faixasAutodidataUsadas.computeIfAbsent(androide, k -> new HashSet<>()).add(faixa);
+            String registro = androide.getNome() + "_" + faixa;
+            faixasAutodidataUsadas.add(registro);
             ((Autodidata) androide).aprenderPorReforco();
         } else if (androide instanceof Voador) {
             ((Voador) androide).voar();

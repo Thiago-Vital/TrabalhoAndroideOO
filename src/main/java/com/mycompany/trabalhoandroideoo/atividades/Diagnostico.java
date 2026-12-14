@@ -4,6 +4,10 @@
  */
 package com.mycompany.trabalhoandroideoo.atividades;
 
+/**
+ *
+ * @author anton
+ */
 import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
 import com.mycompany.trabalhoandroideoo.modelos.Falcao;
@@ -12,10 +16,6 @@ import com.mycompany.trabalhoandroideoo.modelos.Nautilus;
 import com.mycompany.trabalhoandroideoo.modelos.Sentinela;
 import com.mycompany.trabalhoandroideoo.modelos.Tita;
 
-/**
- *
- * @author anton
- */
 public class Diagnostico extends Atividade {
 
     public Diagnostico() {

@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.trabalhoandroideoo.atividades;
-
 import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
 
@@ -11,9 +10,11 @@ import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
  *
  * @author anton
  */
+
+
 public abstract class Atividade {
 
-    private final String nome;
+    private String nome;
 
     public Atividade(String nome) {
         this.nome = nome;
@@ -23,7 +24,7 @@ public abstract class Atividade {
         return nome;
     }
 
-    public final void executar(Androide androide) throws AtividadeRecusadaException {
+    public void executar(Androide androide) throws AtividadeRecusadaException {
         if (androide == null) {
             throw new AtividadeRecusadaException("Androide invalido.");
         }

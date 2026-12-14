@@ -4,24 +4,22 @@
  */
 package com.mycompany.trabalhoandroideoo.atividades;
 
-import com.mycompany.trabalhoandroideoo.Androide;
-import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
 /**
  *
  * @author anton
  */
+import com.mycompany.trabalhoandroideoo.Androide;
+import com.mycompany.trabalhoandroideoo.excecoes.AtividadeRecusadaException;
+import java.util.ArrayList;
+import java.util.List;
+
 public class CompeticaoRobotica extends Atividade {
 
-    private final Map<Androide, Set<Integer>> marcosDisputados;
+    private List<String> historicoMarcos;
 
     public CompeticaoRobotica() {
         super("Disputar Competicao de Robotica");
-        this.marcosDisputados = new HashMap<>();
+        this.historicoMarcos = new ArrayList<>();
     }
 
     @Override
@@ -30,8 +28,8 @@ public class CompeticaoRobotica extends Atividade {
         if (nivel < 15 || nivel % 15 != 0) {
             throw new AtividadeRecusadaException("Competicao disponivel apenas em niveis multiplos de 15 (15, 30, 45, 60, 75, 90).");
         }
-        Set<Integer> niveisDoAndroide = marcosDisputados.get(androide);
-        if (niveisDoAndroide != null && niveisDoAndroide.contains(nivel)) {
+        String registro = androide.getNome() + "_" + nivel;
+        if (historicoMarcos.contains(registro)) {
             throw new AtividadeRecusadaException("Este androide ja disputou a competicao no nivel " + nivel + ".");
         }
         if (androide.getIntegridade() <= 70) {
@@ -50,7 +48,8 @@ public class CompeticaoRobotica extends Atividade {
 
     @Override
     protected void aplicarEfeitos(Androide androide) {
-        marcosDisputados.computeIfAbsent(androide, k -> new HashSet<>()).add(androide.getNivel());
+        String registro = androide.getNome() + "_" + androide.getNivel();
+        historicoMarcos.add(registro);
         androide.setBateria(-30);
         androide.setLubrificacao(-20);
         androide.setEstabilidade(10);
