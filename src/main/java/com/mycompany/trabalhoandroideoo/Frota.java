@@ -71,23 +71,31 @@ public class Frota{
         }
 
         int ativos = 0;
-        Androide maior = androides.get(0);
-        Androide menor = maior;
+        String maiorNivel = "N/A";
+        String menorNivel = "N/A";
 
-        for(Androide androide : androides){
-            if(androide.estaAtivo()){
-                ativos++;
+        if(androides.isEmpty() == false){
+            Androide maior = androides.get(0);
+            Androide menor = maior;
+
+            for(Androide androide : androides){
+                if(androide.estaAtivo()){
+                    ativos++;
+                }
+                if(androide.getNivel() > maior.getNivel()){
+                    maior = androide;
+                }
+                if(androide.getNivel() < menor.getNivel()){
+                    menor = androide;
+                }
             }
-            if(androide.getNivel() > maior.getNivel()){
-                maior = androide;
-            }
-            if(androide.getNivel() < menor.getNivel()){
-                menor = androide;
-            }
+
+            maiorNivel = maior.getNome() + " (" + maior.getNivel() + ")";
+            menorNivel = menor.getNome() + " (" + menor.getNivel() + ")";
         }
 
-        linhas.add("maior_nivel;" + maior.getNome() + " (" + maior.getNivel() + ")");
-        linhas.add("menor_nivel;" + menor.getNome() + " (" + menor.getNivel() + ")");
+        linhas.add("maior_nivel;" + maiorNivel);
+        linhas.add("menor_nivel;" + menorNivel);
         linhas.add("androides_ativos;" + ativos);
         linhas.add("androides_desativados;" + (androides.size() - ativos));
         linhas.add("turno_atual;" + turno);
