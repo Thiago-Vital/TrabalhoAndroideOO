@@ -8,9 +8,11 @@ import com.mycompany.trabalhoandroideoo.Androide;
 import com.mycompany.trabalhoandroideoo.Frota;
 import com.mycompany.trabalhoandroideoo.almoxarifado.Almoxarifado;
 import com.mycompany.trabalhoandroideoo.almoxarifado.Insumo;
+import com.mycompany.trabalhoandroideoo.atividades.GerenciadorAtividades;
+import com.mycompany.trabalhoandroideoo.habilidades.Autodidata;
 import com.mycompany.trabalhoandroideoo.io.GerenciadorCSV;
 import com.mycompany.trabalhoandroideoo.modelos.*;
-// PESSOA 2: importar aqui a classe de controle de tempo/oficina e habilidades (se necessário)
+import com.mycompany.trabalhoandroideoo.tempo.GerenciadorTempo;
 
 import java.util.Scanner;
 
@@ -22,7 +24,8 @@ public class MenuConsole{
     private final Frota frota = new Frota();
     private final Almoxarifado almoxarifado = new Almoxarifado();
     private final Scanner scanner = new Scanner(System.in);
-    // PESSOA 2: instanciar aqui o controlador de tempo/atividades (ex.: private final ControladorTempo tempo = new ControladorTempo();)
+    private final GerenciadorTempo tempo = new GerenciadorTempo();
+    private final GerenciadorAtividades gerenciadorAtividades = new GerenciadorAtividades();
 
     private void menu(){
         System.out.println("\n=== OFICINA DE ANDROIDES ===");
@@ -70,19 +73,44 @@ public class MenuConsole{
                         frota.remover(lerInteiro());
                         break;
                     case 4:
-                        // PESSOA 1/2: selecionar androide da frota e chamar androide.informacoes();
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideInfo = frota.buscar(lerInteiro());
+                        if(androideInfo != null){
+                            androideInfo.informacoes();
+                        }
                         break;
                     case 5:
-                        // PESSOA 1/2: selecionar androide da frota e chamar androide.estadoAtual();
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideEstado = frota.buscar(lerInteiro());
+                        if(androideEstado != null){
+                            androideEstado.estadoAtual();
+                        }
                         break;
                     case 6:
-                        // PESSOA 2: selecionar androide e chamar método de Treinar no Circuito + avançar tempo (2 unidades)
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideTreino = frota.buscar(lerInteiro());
+                        if(androideTreino != null){
+                            gerenciadorAtividades.treinarNoCircuito(androideTreino, frota, tempo);
+                        }
                         break;
                     case 7:
-                        // PESSOA 2: selecionar androide e chamar método de Mapear Setor + avançar tempo (3 unidades)
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideMapa = frota.buscar(lerInteiro());
+                        if(androideMapa != null){
+                            gerenciadorAtividades.mapearSetor(androideMapa, frota, tempo);
+                        }
                         break;
                     case 8:
-                        // PESSOA 2: selecionar androide e chamar método de Executar Diagnóstico + avançar tempo (1 unidade)
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideDiag = frota.buscar(lerInteiro());
+                        if(androideDiag != null){
+                            gerenciadorAtividades.executarDiagnostico(androideDiag, frota, tempo);
+                        }
                         break;
                     case 9:
                         lerLubrificacao();
@@ -90,26 +118,43 @@ public class MenuConsole{
                     case 10:
                         frota.listar();
                         System.out.print("Indice do androide: ");
-                            // PESSOA 2: selecionar androide e carregar
+                        Androide androideRecarga = frota.buscar(lerInteiro());
+                        if(androideRecarga != null){
+                            gerenciadorAtividades.recarregar(androideRecarga, frota, tempo);
+                        }
                         break;
                     case 11:
-                        // PESSOA 2: selecionar androide e chamar método de Disputar Competição + avançar tempo (3 unidades)
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideComp = frota.buscar(lerInteiro());
+                        if(androideComp != null){
+                            gerenciadorAtividades.disputarCompeticao(androideComp, frota, tempo);
+                        }
                         break;
                     case 12:
-                        // PESSOA 1/2: selecionar androide, verificar interface de habilidade (instanceof) e executar habilidade
+                        frota.listar();
+                        System.out.print("Indice do androide: ");
+                        Androide androideHab = frota.buscar(lerInteiro());
+                        if(androideHab != null){
+                            int opcaoHab = 1;
+                            if(androideHab instanceof Autodidata){
+                                System.out.println("1 - Voar | 2 - Aprender por Reforco");
+                                System.out.print("Opcao: ");
+                                opcaoHab = lerInteiro();
+                            }
+                            gerenciadorAtividades.usarHabilidadeEspecial(androideHab, opcaoHab, frota, tempo);
+                        }
                         break;
                     case 13:
                         almoxarifado.repor();
                         break;
                     case 14:
-                        // PESSOA 2: substituir os argumentos (1, 0) pelos getters reais de turnoAtual e tempoNoTurno
-                        for(String linha : frota.gerarEstatisticas(almoxarifado, 1, 0)){
+                        for(String linha : frota.gerarEstatisticas(almoxarifado, tempo.getTurnoAtual(), tempo.getTempoNoTurno())){
                             System.out.println(linha);
                         }
                         break;
                     case 15:
-                        // PESSOA 2: substituir os argumentos (1, 0) pelos getters reais de turnoAtual e tempoNoTurno
-                        GerenciadorCSV.exportarEstatisticas(frota.gerarEstatisticas(almoxarifado, 1, 0));
+                        GerenciadorCSV.exportarEstatisticas(frota.gerarEstatisticas(almoxarifado, tempo.getTurnoAtual(), tempo.getTempoNoTurno()));
                         break;
                     case 16:
                         System.out.print("Caminho do arquivo CSV: ");
@@ -191,8 +236,11 @@ public class MenuConsole{
         System.out.print("Índice do insumo: ");
         int indiceInsumo = lerInteiro();
         if(indiceInsumo >= 0 && indiceInsumo < insumos.length){
-            selecionado.lubrificar(insumos[indiceInsumo], almoxarifado);
-            // PESSOA 2: avançar 1 unidade de tempo após lubrificar com sucesso
+            try{
+                gerenciadorAtividades.lubrificar(selecionado, insumos[indiceInsumo], almoxarifado, frota, tempo);
+            }catch(Exception e){
+                System.out.println("Operação não realizada: " + e.getMessage());
+            }
         }
     }
 
